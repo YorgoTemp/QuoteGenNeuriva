@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURIVA | A Sign From The Universe</title>
+    <style>
+        :root {
+            --bg-1: #2c2c86;
+            --bg-2: #45248d;
+            --bg-3: #4c2290;
+            --bg-4: #6c259d;
+            --accent: #00e5ff;
+            --text-brand: #6f269e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at center, var(--bg-2), var(--bg-1), #0a0a20);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Textures: Grain & Scanlines --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/stardust.png");
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        body::after {
+            content: " ";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 80px 0;
+            text-align: center;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-weight: 200;
+            letter-spacing: 15px;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px var(--accent);
+        }
+
+        header p {
+            font-size: 0.7rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 50px;
+        }
+
+        /* --- The Glass Console --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 60px 40px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- The ECG Beat --- */
+        .ecg-line {
+            width: 120px;
+            stroke: var(--accent);
+            stroke-width: 3;
+            fill: none;
+            filter: drop-shadow(0 0 8px var(--accent));
+            margin-bottom: 40px;
+        }
+
+        /* --- THE FOG EFFECT --- */
+        #quote-text {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.5;
+            font-style: italic;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            filter: blur(0px);
+            transform: scale(1);
+        }
+
+        /* The "Into the Fog" state */
+        .into-fog {
+            opacity: 0 !important;
+            filter: blur(20px) !important;
+            transform: scale(1.1) !important;
+        }
+
+        button {
+            margin-top: 50px;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 15px 40px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: rgba(0, 229, 255, 0.15);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+        }
+
+        /* --- The Story Section --- */
+        .story-card {
+            background: white;
+            color: #1a1a4d;
+            padding: 50px 40px;
+            border-radius: 35px;
+            text-align: left;
+            margin-top: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .story-card h2 { color: var(--text-brand); margin-bottom: 20px; letter-spacing: 1px; }
+        .story-card p { line-height: 1.7; margin-bottom: 15px; font-size: 1.05rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>NEURIVA</h1>
+            <p>A Message From The Universe</p>
+        </header>
+
+        <div class="glass-card">
+            <svg class="ecg-line" viewBox="0 0 100 40">
+                <polyline points="0,20 20,20 25,5 35,35 40,20 60,20 65,10 75,30 80,20 100,20">
+                    <animate attributeName="points" dur="2.5s" repeatCount="indefinite"
+                        values="0,20 20,20 25,5 35,35 40,20 60,20 65,10 75,30 80,20 100,20;
+                                0,20 20,20 23,19 27,21 40,20 60,20 63,19 67,21 80,20 100,20;
+                                0,20 20,20 25,5 35,35 40,20 60,20 65,10 75,30 80,20 100,20" />
+                </polyline>
+            </svg>
+
+            <div id="quote-text">The stars are aligning for you.</div>
+            
+            <button onclick="requestSign()">Request New Sign</button>
+        </div>
+
+        <section class="story-card">
+            <h2>Our Story</h2>
+            <p>Our project began with a simple observation: <strong>stress has become one of the most common health challenges today</strong>, affecting concentration, emotional balance, and long-term well-being.</p>
+            <p>We developed a closed-loop system that continuously monitors physiological signals. Using <strong>EEG and ECG</strong>, NEURIVA interprets stress in real-time and applies a safe intervention to help restore balance automatically.</p>
+        </section>
+    </div>
+
+    <script>
+        const quotes = [
+            "The universe is exhaling with you right now. Let go.",
+            "You are a rare alignment of atoms in an infinite sky. Be still.",
+            "The silence between your thoughts is where the stars breathe.",
+            "Even the most distant galaxies move at their own pace. You can too.",
+            "Your heartbeat is the echo of a universe that wants you here.",
+            "Release the orbit of your worries. Let them drift into the void.",
+            "The constellation of your life is still being written. Trust the pen.",
+            "You are not the storm. You are the vast sky the storm is passing through."
+        ];
+
+        function requestSign() {
+            const q = document.getElementById('quote-text');
+            
+            // 1. Fade into the fog
+            q.classList.add('into-fog');
+
+            // 2. Wait in the "void" (the exciting part)
+            setTimeout(() => {
+                // Pick a new quote while it's invisible
+                let newQuote;
+                do {
+                    newQuote = quotes[Math.floor(Math.random() * quotes.length)];
+                } while (newQuote === q.innerText);
+
+                q.innerText = newQuote;
+
+                // 3. Emerge from the fog
+                q.classList.remove('into-fog');
+            }, 1300); // 1.3 seconds of fog/waiting
+        }
+    </script>
+</body>
+</html>
